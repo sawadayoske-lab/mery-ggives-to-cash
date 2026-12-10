@@ -2,6 +2,8 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0756b8"><title>Ggives to Cash</title>
 <style>
 *{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:#f2f7ff;color:#173052;line-height:1.6}header{background:linear-gradient(135deg,#064ba5,#1688ed);color:#fff;text-align:center;padding:54px 20px 70px}h1{font-size:clamp(2rem,6vw,3rem);margin:0 0 8px}main{max-width:850px;margin:-30px auto 35px;padding:0 16px}.card{background:#fff;border-radius:18px;padding:26px;margin-bottom:18px;box-shadow:0 8px 24px #164d8018}h2{color:#0756b8;margin-top:0}.buttons{display:flex;flex-wrap:wrap;gap:12px;margin-top:18px}.btn{display:inline-block;padding:12px 17px;border-radius:10px;background:#0877dc;color:#fff;text-decoration:none;font-weight:bold}.green{background:#159b70}.purple{background:#7650bd}.dark{background:#23466d}.note{background:#fff8e6;border-left:4px solid #e5a323;padding:12px;border-radius:8px}.qr{border:2px dashed #a9c5e7;border-radius:12px;padding:28px;text-align:center;color:#6481a2}footer{text-align:center;padding:0 15px 28px;color:#6c819a;font-size:14px}
+
+label{display:block;font-weight:bold;margin:13px 0 5px}input,textarea{width:100%;padding:12px;border:1px solid #bfd0e3;border-radius:9px;font:inherit;color:#173052}form .btn{border:0;cursor:pointer;margin-top:15px;font:inherit}form .note{margin:12px 0}
 </style></head><body>
 <header><h1>Ggives to Cash</h1><p>Reward conversion inquiries and customer support</p></header>
 <main>
@@ -12,6 +14,39 @@
 <a class="btn purple" href="https://www.instagram.com/mery0814/" target="_blank" rel="noopener">Instagram @mery0814</a>
 </div></section>
 <section class="card"><h2>How to Inquire</h2><ol><li>Contact us through one of the channels above.</li><li>Tell us which rewards you want to ask about.</li><li>Confirm current requirements, rates, and processing details.</li><li>Review all terms before proceeding.</li></ol></section>
+<section class="card"><h2>Reward Conversion Request</h2>
+<p>Fill out the details below. When you press the button, your request will be prepared in Telegram for you to review and send.</p>
+<form id="requestForm">
+<label for="fullname">Full Name</label><input id="fullname" name="fullname" required autocomplete="name" placeholder="Your full name">
+<label for="contact">Contact Number</label><input id="contact" name="contact" required type="tel" autocomplete="tel" placeholder="Your contact number">
+<label for="social">Facebook or Telegram Account</label><input id="social" name="social" required placeholder="Your Facebook name or Telegram username">
+<label for="reward">What rewards do you want to convert?</label><input id="reward" name="reward" required placeholder="Reward type / platform">
+<label for="amount">Reward Amount</label><input id="amount" name="amount" required placeholder="e.g. 1,000 points">
+<label for="conversion">What do you want to convert it to?</label><input id="conversion" name="conversion" required placeholder="e.g. Cash">
+<label for="gcash">GCash Number for Receiving Payment</label><input id="gcash" name="gcash" required type="tel" inputmode="numeric" autocomplete="off" placeholder="09XXXXXXXXX">
+<p class="note">Enter your GCash number only. Never enter or send your GCash MPIN, OTP, password, or verification code.</p>
+<label for="notes">Additional Details (optional)</label><textarea id="notes" name="notes" rows="3" placeholder="Any other information"></textarea>
+<button class="btn" type="submit">Prepare Request in Telegram</button>
+<p id="formStatus" aria-live="polite"></p>
+</form></section>
 <section class="card"><h2>QR Code</h2><div class="qr">QR code image will be added when you send it.</div></section>
 <section class="card"><h2>Safety Reminder</h2><p class="note">This page is for inquiries only. Confirm availability, rates, eligibility, and processing times directly. Never share your password, OTP, PIN, or account recovery codes.</p></section>
-</main><footer>© 2026 Ggives to Cash</footer></body></html>
+</main><footer>© 2026 Ggives to Cash</footer>
+<script>
+document.getElementById('requestForm').addEventListener('submit',function(e){
+ e.preventDefault();
+ const f=new FormData(this);
+ const msg='Reward Conversion Request%0A'+
+ 'Full Name: '+encodeURIComponent(f.get('fullname'))+'%0A'+
+ 'Contact Number: '+encodeURIComponent(f.get('contact'))+'%0A'+
+ 'Facebook/Telegram: '+encodeURIComponent(f.get('social'))+'%0A'+
+ 'Rewards: '+encodeURIComponent(f.get('reward'))+'%0A'+
+ 'Reward Amount: '+encodeURIComponent(f.get('amount'))+'%0A'+
+ 'Convert To: '+encodeURIComponent(f.get('conversion'))+'%0A'+
+ 'GCash Number: '+encodeURIComponent(f.get('gcash'))+'%0A'+
+ 'Additional Details: '+encodeURIComponent(f.get('notes')||'None');
+ document.getElementById('formStatus').textContent='Telegram will open. Please review the message and press Send there.';
+ window.open('https://t.me/akira120783?text='+msg,'_blank','noopener');
+});
+</script>
+</body></html>
