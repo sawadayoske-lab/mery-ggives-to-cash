@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0756b8">
+<title>GGives to Cash | Customer Inquiry</title>
+<style>
+:root{--blue:#0756b8;--deep:#063b83;--sky:#eaf4ff;--ink:#17324f;--muted:#62758a;--line:#d9e6f4}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;background:#f4f8fd;color:var(--ink)}
+header{background:linear-gradient(135deg,#06418e,#087be2);color:#fff;padding:28px 18px 42px;text-align:center}
+.logo{width:66px;height:66px;margin:0 auto 12px;border-radius:20px;background:#fff;color:var(--blue);display:grid;place-items:center;font-size:27px;font-weight:900;box-shadow:0 8px 24px #002d6740}
+header h1{margin:0;font-size:clamp(25px,5vw,36px);letter-spacing:.2px}header p{margin:10px auto 0;max-width:520px;line-height:1.5;color:#e7f2ff}
+main{max-width:760px;margin:-22px auto 40px;padding:0 15px}
+.panel{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:0 12px 32px #143c6810;margin-bottom:16px}
+h2{margin:0 0 8px;color:var(--deep);font-size:21px}.intro{margin:0 0 20px;color:var(--muted);line-height:1.5;font-size:14px}
+.services{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.service{background:var(--sky);border:1px solid #d4e8ff;border-radius:12px;padding:13px;font-weight:700;color:#15539a;font-size:14px}
+label{display:block;font-weight:700;font-size:14px;margin:16px 0 7px}
+input,select,textarea{width:100%;padding:13px 12px;border:1px solid #cbd9e8;border-radius:10px;font:inherit;color:var(--ink);background:#fff}
+input:focus,select:focus,textarea:focus{outline:3px solid #cce5ff;border-color:#4b9bea}
+small,.hint{color:var(--muted);font-size:12px;line-height:1.5}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+.check{display:flex;align-items:flex-start;gap:10px;font-weight:400;line-height:1.45;margin:17px 0}
+.check input{width:auto;margin-top:3px}
+button{width:100%;border:0;border-radius:12px;padding:15px;background:linear-gradient(135deg,#0756b8,#087be2);color:#fff;font-size:16px;font-weight:800;cursor:pointer}
+button:hover{filter:brightness(1.05)}
+.notice{background:#fff8e8;border:1px solid #f2dfb4;color:#75551a;border-radius:12px;padding:13px;font-size:12px;line-height:1.55;margin-top:14px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.step{background:#f4f8fd;border-radius:12px;padding:13px;font-size:13px;line-height:1.45}.step b{display:block;color:var(--blue);margin-bottom:5px}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:4px 18px 28px}
+@media(max-width:560px){.grid{grid-template-columns:1fr}.steps{grid-template-columns:1fr}.panel{padding:18px}.services{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">G</div>
+  <h1>GGives to Cash</h1>
+  <p>Customer inquiry and application page</p>
+</header>
+<main>
+  <section class="panel">
+    <h2>Welcome!</h2>
+    <p class="intro">Please complete this form to send an inquiry. Submitting an inquiry does not mean your request is approved. We will explain availability, fees, and conditions before any transaction.</p>
+    <div class="services">
+      <div class="service">GGives inquiry</div><div class="service">GCredit inquiry</div>
+      <div class="service">Credit card inquiry</div><div class="service">Other services</div>
+    </div>
+  </section>
+  <form id="application" class="panel">
+    <h2>Customer application</h2>
+    <p class="intro">Fields marked with * are required. Please do not enter passwords, OTPs, PINs, or full card/bank login details.</p>
+    <label for="name">Full name *</label><input id="name" name="name" autocomplete="name" required placeholder="Enter your full name">
+    <div class="grid">
+      <div><label for="phone">Mobile number *</label><input id="phone" name="phone" autocomplete="tel" required inputmode="tel" placeholder="09XX XXX XXXX"></div>
+      <div><label for="contact">Preferred contact method</label><select id="contact" name="contact"><option>Messenger</option><option>SMS</option><option>WhatsApp</option></select></div>
+    </div>
+    <label for="service">Service you are asking about *</label>
+    <select id="service" name="service" required><option value="">Choose a service</option><option>GGives</option><option>GCredit</option><option>Credit card</option><option>Other</option></select>
+    <div class="grid">
+      <div><label for="limit">Available limit (₱)</label><input id="limit" name="limit" inputmode="decimal" placeholder="Optional"></div>
+      <div><label for="amount">Amount requested (₱) *</label><input id="amount" name="amount" inputmode="decimal" required placeholder="Enter amount"></div>
+    </div>
+    <label for="notes">Questions or additional details</label><textarea id="notes" name="notes" rows="3" placeholder="Please do not include account passwords, OTPs, PINs, or sensitive financial credentials."></textarea>
+    <label class="check"><input type="checkbox" required><span>I understand this is an inquiry only, approval is not guaranteed, and any transaction must be allowed by the credit provider's terms and applicable rules.</span></label>
+    <button type="submit">Send inquiry via WhatsApp</button>
+    <p class="hint" style="margin:12px 0 0">Your details will be placed in a WhatsApp message only after you press the button. Review the message before sending.</p>
+    <div class="notice"><b>Important:</b> Never share your password, OTP, PIN, full card number, or banking login. Confirm that any proposed transaction is permitted by your credit provider. Clearly disclose all fees and terms before proceeding.</div>
+  </form>
+  <section class="panel">
+    <h2>How it works</h2>
+    <div class="steps">
+      <div class="step"><b>1. Submit inquiry</b>Complete the form with basic contact and request details.</div>
+      <div class="step"><b>2. Review details</b>Discuss eligibility, provider rules, fees, and conditions.</div>
+      <div class="step"><b>3. Decide safely</b>Proceed only if the method is permitted and you agree to the terms.</div>
+    </div>
+  </section>
+</main>
+<footer>GGives to Cash · Customer inquiry page</footer>
+<script>
+/* Add your WhatsApp number in international format, digits only.
+   Example Philippines: 639XXXXXXXXX (do not include + or spaces). */
+const WHATSAPP_NUMBER = "639672862225";
+document.getElementById("application").addEventListener("submit", function(e){
+  e.preventDefault();
+  if(!this.reportValidity()) return;
+  if(WHATSAPP_NUMBER === "REPLACE_WITH_YOUR_NUMBER"){
+    alert("The page is ready, but the WhatsApp number has not been configured yet. Add your business WhatsApp number in the website file before publishing.");
+    return;
+  }
+  const d = new FormData(this);
+  const message = [
+    "GGives to Cash - Customer Inquiry",
+    "Name: " + d.get("name"),
+    "Mobile: " + d.get("phone"),
+    "Preferred contact: " + d.get("contact"),
+    "Service: " + d.get("service"),
+    "Available limit: " + (d.get("limit") || "Not provided"),
+    "Amount requested: " + d.get("amount"),
+    "Additional details: " + (d.get("notes") || "None")
+  ].join("\n");
+  window.open("https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(message), "_blank", "noopener");
+});
+</script>
+</body>
+</html>
