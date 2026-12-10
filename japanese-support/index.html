@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#123b68">
+<title>Japanese Customer Support | Application</title>
+<style>
+:root{--navy:#123b68;--blue:#267ac0;--pale:#eef6ff;--ink:#18324f;--muted:#62758b;--line:#d9e4ef}
+*{box-sizing:border-box}body{margin:0;background:#f3f7fc;color:var(--ink);font:16px/1.55 Arial,sans-serif}
+.hero{background:linear-gradient(135deg,#102f53,#176eae);color:white;padding:42px 18px 62px;text-align:center}
+.hero .mark{font-size:38px}.hero h1{margin:8px 0;font-size:clamp(25px,5vw,38px);line-height:1.15}.hero p{margin:8px auto 0;max-width:620px;color:#e0efff}
+main{max-width:790px;margin:-28px auto 40px;padding:0 15px}.panel{background:white;border:1px solid #e5edf5;border-radius:18px;padding:24px;margin-bottom:17px;box-shadow:0 10px 28px #173b5c0b}
+h2{font-size:19px;color:var(--navy);margin:0 0 16px}.intro{color:var(--muted);margin:0 0 20px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:0 15px}.field{margin:0 0 14px}.wide{grid-column:1/-1}
+label,.question{display:block;font-weight:700;margin:0 0 6px}input,select,textarea{width:100%;border:1px solid #cbd9e8;border-radius:10px;padding:12px 13px;font:inherit;color:var(--ink);background:white}input:focus,select:focus,textarea:focus{outline:3px solid #dceeff;border-color:var(--blue)}
+.options{display:grid;gap:9px;margin:8px 0 15px}.options label{font-weight:400;display:flex;align-items:flex-start;gap:9px;margin:0}.options input{width:auto;margin-top:5px;accent-color:var(--blue)}
+.hint{font-size:13px;color:var(--muted);margin:5px 0 0}.tag{display:inline-block;background:#e7f5ee;color:#16734e;border-radius:20px;padding:4px 10px;font-size:12px;font-weight:700}
+.callout{background:#f0f7ff;border-left:4px solid var(--blue);padding:13px 15px;border-radius:9px;color:#31516f;font-size:14px}
+button{width:100%;border:0;border-radius:11px;padding:15px 18px;background:var(--blue);color:white;font-size:16px;font-weight:700;cursor:pointer}button:hover{background:#1768aa}
+.status{margin-top:12px;color:#176344;font-size:14px}.small{font-size:13px;color:var(--muted)}footer{text-align:center;padding:0 15px 30px;color:var(--muted);font-size:13px}
+@media(max-width:600px){.grid{grid-template-columns:1fr}.wide{grid-column:auto}.panel{padding:19px}}
+</style>
+</head>
+<body>
+<header class="hero"><div class="mark">🇯🇵 🎧</div><h1>Japanese Customer Support</h1><p>Applicant Registration Form</p><p>We welcome Japanese speakers. A JLPT certificate is not required.</p></header>
+<main>
+<section class="panel"><span class="tag">NOW ACCEPTING APPLICATIONS</span><h2 style="margin-top:13px">Welcome, Applicant!</h2><p class="intro">Please complete the form accurately. After submitting, your Telegram chat with our recruitment contact will open. Review the prepared message and send it to complete your application.</p><div class="callout">Please do not send passwords, OTPs, bank details, or other confidential information.</div></section>
+<form id="application">
+<section class="panel"><h2>01 · Personal Information</h2><div class="grid">
+<div class="field wide"><label for="name">Full Name *</label><input id="name" name="Full name" required autocomplete="name" placeholder="Enter your complete name"></div>
+<div class="field"><label for="age">Age *</label><input id="age" name="Age" type="number" min="18" max="100" required placeholder="Your age"></div>
+<div class="field"><label for="phone">Contact Number *</label><input id="phone" name="Contact number" type="tel" required autocomplete="tel" placeholder="+63..."></div>
+<div class="field wide"><label for="email">Email Address (optional)</label><input id="email" name="Email" type="email" autocomplete="email" placeholder="name@example.com"></div>
+</div></section>
+<section class="panel"><h2>02 · Current Residence</h2><span class="question">Are you currently living in the Philippines? *</span><div class="options">
+<label><input type="radio" name="Currently living in the Philippines" value="Yes" required> Yes, I live in the Philippines</label>
+<label><input type="radio" name="Currently living in the Philippines" value="No"> No, I live abroad</label>
+</div>
+<div class="grid"><div class="field"><label for="city">City / Province (if in Philippines)</label><input id="city" name="City or province" placeholder="e.g. Quezon City"></div><div class="field"><label for="country">Country (if abroad)</label><input id="country" name="Country abroad" placeholder="Country of residence"></div></div></section>
+<section class="panel"><h2>03 · Japanese Language Skills</h2><div class="field"><label for="speaking">Japanese Speaking Ability *</label><select id="speaking" name="Japanese speaking ability" required><option value="">Select your level</option><option>Basic</option><option>Intermediate</option><option>Advanced</option><option>Fluent</option></select></div>
+<div class="field"><label for="listening">Japanese Listening Comprehension *</label><select id="listening" name="Japanese listening comprehension" required><option value="">Select your level</option><option>Basic</option><option>Intermediate</option><option>Advanced</option><option>Fluent</option></select></div>
+<div class="callout"><strong>No JLPT certificate required.</strong> Your Japanese communication skills may be checked through a voice introduction or interview.</div></section>
+<section class="panel"><h2>04 · Work Experience & Availability</h2>
+<span class="question">Do you have experience handling Japanese customer calls? *</span><div class="options"><label><input type="radio" name="Japanese customer call experience" value="Yes" required> Yes</label><label><input type="radio" name="Japanese customer call experience" value="No"> No</label></div>
+<span class="question">Are you currently employed? *</span><div class="options"><label><input type="radio" name="Currently employed" value="Yes" required> Yes</label><label><input type="radio" name="Currently employed" value="No"> No</label></div>
+<div class="field"><label for="job">If employed, what is your current job? (optional)</label><input id="job" name="Current job" placeholder="Your current position"></div>
+<span class="question">Are you available for full-time work? *</span><div class="options"><label><input type="radio" name="Available for full-time work" value="Yes" required> Yes</label><label><input type="radio" name="Available for full-time work" value="No"> No</label></div>
+<span class="question">Are you willing to undergo 2 weeks of training before starting the job? *</span><div class="options"><label><input type="radio" name="Willing to undergo 2 weeks of training" value="Yes" required> Yes, I am willing to undergo 2 weeks of training.</label><label><input type="radio" name="Willing to undergo 2 weeks of training" value="No"> No, I am not available for training.</label><label><input type="radio" name="Willing to undergo 2 weeks of training" value="Need more information"> I would like to know more about the training schedule.</label></div>
+<div class="field"><label for="salary">Expected Monthly Salary</label><input id="salary" name="Expected monthly salary" placeholder="e.g. PHP 30,000"></div></section>
+<section class="panel"><h2>05 · Voice Introduction</h2><p class="intro">Please prepare a short self-introduction in Japanese so we can check your speaking ability.</p><div class="callout">After sending your application message in Telegram, please send your Japanese voice introduction directly in the same Telegram chat. This website does not upload or store audio files.</div></section>
+<section class="panel"><h2>06 · Submit Application</h2><p class="intro">When you submit, your answers will be prepared as a message for <strong>@himurakenshin29</strong> in Telegram. You must press Send in Telegram to deliver your application.</p><button type="submit">Continue to Telegram →</button><p id="status" class="status" role="status" aria-live="polite"></p><p class="small">By submitting, you agree that the information you provide may be used to contact you about this job application.</p></section>
+</form>
+</main><footer>Japanese Customer Support · Recruitment Application</footer>
+<script>
+const form=document.getElementById('application');
+form.addEventListener('submit',async function(e){
+ e.preventDefault();
+ if(!form.reportValidity()) return;
+ const data=new FormData(form);
+ let message='JAPANESE CUSTOMER SUPPORT APPLICATION\n\n';
+ for(const [key,value] of data.entries()) if(String(value).trim()) message+=key+': '+value+'\n';
+ message+='\nI will send my Japanese voice introduction in this Telegram chat.';
+ const status=document.getElementById('status');
+ try{await navigator.clipboard.writeText(message);status.textContent='Application details copied. Telegram is opening; please paste the message into the chat and press Send.';}
+ catch(err){status.textContent='Telegram is opening. If the message was not copied, please copy your answers from the form before leaving this page.';}
+ window.open('https://t.me/himurakenshin29','_blank','noopener');
+});
+</script>
+</body></html>
